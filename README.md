@@ -1,24 +1,33 @@
 # Lightning Express
 
-A delivery service API for user accounts and addresses, with vehicle types and delivery price calculation in the backend.
+A delivery service API for managing customer accounts, addresses, and vehicle types, and calculating delivery prices.
 
-**Project context:** Academic project. No longer in active development.
+> **Status** · Academic project · Discontinued
 
 ## Tech Stack
 
-Python, FastAPI, PostgreSQL, and Alembic.
+Python 3.11, FastAPI, PostgreSQL, and Alembic.
 
 ## Getting Started
 
-Copy [.env.example](.env.example) to `.env` and configure PostgreSQL. Start the database from the repository root:
+Copy [.env.example](.env.example) to `.env`, set the PostgreSQL credentials, and start the database from the repository root.
 
 ```bash
 docker compose up -d
 ```
 
-Follow the [server guide](server/README.md) to configure the API, install the Python dependencies, run migrations, and start the server.
+Configure the API using [server/.env.example](server/.env.example) with the matching database settings. From the repository root, install dependencies and initialize a **new local database**. The initialization command drops existing tables before recreating them.
+
+```bash
+cd server
+poetry install
+poetry run python -m app.database.init_db
+poetry run fastapi dev
+```
+
+Open `http://127.0.0.1:8000/docs` for the development API reference. See the [server guide](server/README.md) for Poetry and Alembic details.
 
 ## Project Structure
 
-- [server/](server/) — API, migrations, and tests.
+- [server/](server/) — Delivery API, migrations, and tests.
 - [docker-compose.yml](docker-compose.yml) — Local PostgreSQL service.
