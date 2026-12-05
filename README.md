@@ -1,24 +1,24 @@
-# ⚡ Lightning Express
+# Lightning Express
 
-[![Status: Development](https://img.shields.io/badge/Status-Development-yellow)]()
+A delivery service API for user accounts and addresses, with vehicle types and delivery price calculation in the backend.
 
-<!-- [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.0-blue)](https://github.com/ARTTTT-TTTT/code-notes/releases/tag/v1.0.0) -->
+**Project context:** Academic project. No longer in active development.
 
----
+## Tech Stack
 
-## 🐳 Docker 🐳
+Python, FastAPI, PostgreSQL, and Alembic.
+
+## Getting Started
+
+Copy [.env.example](.env.example) to `.env` and configure PostgreSQL. Start the database from the repository root:
 
 ```bash
 docker compose up -d
 ```
 
----
+Follow the [server guide](server/README.md) to configure the API, install the Python dependencies, run migrations, and start the server.
 
-## 🛠️ Tech Stack
+## Project Structure
 
-| Technology | Icon                                                                                                              |
-| ---------- | ----------------------------------------------------------------------------------------------------------------- |
-| Python     | ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)             |
-| FastAPI    | ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)          |
-| PostgreSQL | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white) |
+- [server/](server/) — API, migrations, and tests.
+- [docker-compose.yml](docker-compose.yml) — Local PostgreSQL service.
